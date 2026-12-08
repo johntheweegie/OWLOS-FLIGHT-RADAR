@@ -16,13 +16,14 @@ The Tab5's WiFi kept awake.
   when it looked a name up, so no map, planes or weather came. Its radio is a second chip, an ESP32-C6,
   and the log now says whether it took the setting. Not run on a Tab5 here.
 
-- A build for the 1.28" round ESP32-2424S012C (`2424s012c`): ESP32-C3, GC9A01 240x240 IPS,
-  CST816-family capacitive touch. Tested on a real board: display, touch and calibration, Wi-Fi
-  configuration and live aircraft data all work. Ported and tested by johntheweegie.
+- A build for the 1.28" round ESP32-2424S012C (`2424s012c`): ESP32-C3, GC9A01 240x240 IPS, the CST816's
+  capacitive touch, its light on a PWM pin. Written and run on the board by johntheweegie (pull request
+  #24, issue #22): the picture, the touch and its alignment, the WiFi and the planes work there.
+  Experimental, not run on one here.
 
 ## 0.17
 
-A page beside the weather's dial, the plane's type in its label, a smooth sweep on the 5" CrowPanel Advance, looks that take turns, two new boards.
+A page beside the weather's dial, the plane's type in its label, a smooth sweep on the 5" CrowPanel Advance, looks that take turns, three new boards, one of them e-paper.
 
 - The weather's dial has a new page beside it on the 2.8" and 3.5" boards, in place of the panel: a
   column that follows the circle's curve. The clock and the date at its top, then how it feels, the
@@ -66,8 +67,13 @@ A page beside the weather's dial, the plane's type in its label, a smooth sweep 
   chip's own touch, a WS2812 LED. Written and run on the board by LazyManJoe (pull request #17, issue #16):
   the picture, the colours and the touch work there. The glass stands, so each strip of the picture is
   turned on its way to it. The touch reads its whole table every time, and counts a finger lifted only
-  after 80 ms of nothing, or one tap gave two letters. Experimental, not run on one here. The stable has
-  no build for it, so the site flashes it the beta.
+  after 80 ms of nothing, or one tap gave two letters. Experimental, not run on one here.
+- The 4.2" Elecrow CrowPanel E-Paper (`epd400`) on the site: ESP32-S3, SSD1683 400x300 e-paper in 4 greys,
+  a dial and two keys. Its screens are drawn for paper: CLASSIC with the map in greys, RADAR, and the
+  WEATHER's three pages, printed whole when the screen changes, the planes over it every few seconds.
+  The strip at the right edge says what each key does. Run here on one for weeks; its build was in the
+  0.17 beta's code, now the site flashes it, with its own picture beside the settings. The 5.79" one
+  (`epd792`) is built too and not run on one yet: not on the site.
 - The look's button goes both ways (an owner's idea): its right half to the next look, its left half back
   to the one before, an arrow at each end. Going back is one tap, not a whole round. The button is a
   little wider, to the left, so WEATHER and CLASSIC keep their size beside the arrows. Boards without

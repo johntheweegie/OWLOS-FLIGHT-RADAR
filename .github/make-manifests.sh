@@ -15,7 +15,7 @@ for dir in "$FW"/*/; do
     esp2432s032) name='3.2" CYD ESP32-2432S032 (ST7789 320x240, experimental)'; family='ESP32' ;;
     ili9486) name='3.5" RPi LCD on OWLOSAirQuality (ILI9486)'; family='ESP32' ;;
     gc9a01)  name='1.28" round (GC9A01 240x240)';              family='ESP32-C3' ;;
-    2424s012c) name='1.28" round ESP32-2424S012C (GC9A01 240x240, CST816 touch)'; family='ESP32-C3' ;;
+    2424s012c) name='1.28" round ESP32-2424S012C (GC9A01 240x240, CST816 touch, experimental)'; family='ESP32-C3' ;;
     es3c28p) name='2.8" LCDWIKI ES3C28P (ESP32-S3, ILI9341V)'; family='ESP32-S3' ;;
     nmcydc5) name='2.8" NM-CYD-C5 (ESP32-C5, ST7789)';          family='ESP32-C5' ;;
     zlx2)    name='2.8" ZLX-ESP32-2 (ESP32-C5, ST7789, experimental)'; family='ESP32-C5' ;;
@@ -30,6 +30,7 @@ for dir in "$FW"/*/; do
     wave7b) name='7" Waveshare ESP32-S3-Touch-LCD-7B (ESP32-S3, 1024x600, experimental)'; family='ESP32-S3' ;;
     jc8012) name='10.1" Guition JC8012P4A1C (ESP32-P4, 1280x800 on MIPI-DSI, experimental)'; family='ESP32-P4' ;;
     crow50) name='5" Elecrow CrowPanel (ESP32-S3, 800x480, plain DIS07050H, experimental)'; family='ESP32-S3' ;;
+    epd400) name='4.2" Elecrow CrowPanel E-Paper (ESP32-S3, 400x300, 4 greys)'; family='ESP32-S3' ;;
     *) echo "skipping unknown folder $disp"; continue ;;
   esac
   parts=""

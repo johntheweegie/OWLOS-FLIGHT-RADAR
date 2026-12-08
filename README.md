@@ -92,7 +92,6 @@ on a PC and in a web page.
 - **2.8" Elecrow CrowPanel Advance** (the 2.8" HMI ESP32 AI display): ESP32-S3, ST7789 320x240 IPS,
   capacitive touch (FT6336), two USB-C ports (either works). New, not run on one here yet: the pins
   come from Elecrow's examples and schematic.
-- **1.28" round ESP32-2424S012C**: ESP32-C3, GC9A01 240x240, CST816-family capacitive touch. Build `2424s012c` (0.18); tested on a real board with display, touch, Wi-Fi and live aircraft data working. Ported and tested by johntheweegie.
 - **5" Elecrow CrowPanel Advance** (the 5.0" HMI ESP32 AI display, V1.0 to V1.3): ESP32-S3, 800x480 IPS
   on the RGB bus, capacitive touch (GT911). Experimental, never run on a real board here: the pins come
   from Elecrow's examples. Since 0.17 the sweep turns at the panel's own frame rate (see The
@@ -113,6 +112,9 @@ on a PC and in a web page.
   pins come from Elecrow's examples and its V3.0 schematic. Its BOOT button is the screen's clock line, so
   the firmware does not read it.
 - **1.28" round** (Elecrow CrowPanel): ESP32-C3, GC9A01 240x240, capacitive touch.
+- **1.28" round ESP32-2424S012C**: ESP32-C3, GC9A01 240x240, capacitive touch (CST816), its light on a
+  PWM pin. Experimental, brought in by johntheweegie (pull request #24), who wrote it and runs it on one:
+  the picture, the touch, the WiFi and the planes work. Not run on one here.
 - **3.5" RPi LCD** (Waveshare RPi LCD (A) on the OWLOSAirQuality board): ESP32, ILI9486 480x320, no touch.
 - **5" M5Stack Tab5**: ESP32-P4 with an ESP32-C6 for the WiFi, 720x1280 IPS on MIPI-DSI turned to lie
   flat, capacitive touch, through Espressif's board package. Experimental, brought in by Paris Pitts
@@ -139,6 +141,16 @@ on a PC and in a web page.
   GPL-2.0 and so not in this tree: install it once with
   [chipguyhere's installer](https://github.com/chipguyhere/ESP32-P4-C6-firmware-installer). Without it
   the radar runs with the touch off and the log says why. The writing is 3/5 of its size for now.
+- **4.2" Elecrow CrowPanel E-Paper** (the CrowPanel ESP32 4.2" E-Paper HMI display): ESP32-S3, SSD1683
+  400x300 e-paper in 4 greys, a dial and two keys on its right edge, no touch. Since 0.17, run here on one
+  for weeks. Its screens are drawn for paper: CLASSIC (the map in greys, the planes black on it), RADAR
+  and the three WEATHER pages. A screen is printed whole when it changes, the planes are drawn over it
+  every few seconds. The strip at the right edge says what each key does: MENU the next look (held:
+  ABOUT), EXIT the look before or lets a picked plane go, the dial the range nearer or further (on the
+  WEATHER look its pages), the dial pressed picks a plane and then the next one (held: WATCH). Steps of
+  the range, the page or the look are gathered: the screen is printed once, two seconds after the last
+  press. No sweep, no LED, no backlight.
+  The 5.79" one is built too (`epd792`) but not run on one yet, so the site does not offer it.
 
 ## Flash it
 
@@ -529,7 +541,8 @@ and a PC preview.
 - `firmware/BUILD.BAT <screen> [COMx]` builds one screen's firmware (and flashes it to COMx). Screens:
   `ili9341` (2.8" CYD, the default), `st7796` (3.5" CYD), `esp2432s032` (3.2" CYD), `gc9a01` (round), `ili9486` (RPi LCD),
   `es3c28p`, `nmcydc5`, `zlx2`, `fnk0104n`, `crowadv28`, `crowadv50`, `crow50`, `jc8048w550`, `tab5`, `esp4827s043`, `crow70`,
-  `wave7`, `wave7b`, `jc8012`. Each screen has its own build folder and sdkconfig.
+  `wave7`, `wave7b`, `jc8012`, `epd400` (4.2" e-paper), `epd792` (5.79" e-paper, not run on one yet and not on
+  the site). Each screen has its own build folder and sdkconfig.
 - `firmware/build.sh <screen> [port]` does the same on macOS and Linux for `wave7`, `wave7b`, `jc8012`,
   `crow70`, `crow50` and `fnk0104n`.
 - `.github/workflows/pages.yml` builds them all in Espressif's ESP-IDF image and publishes the site
